@@ -586,10 +586,7 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.1rem;
-}
-
-.skill-grid {
-  align-items: start;
+  align-items: stretch;
 }
 
 .ai-card,
