@@ -267,10 +267,13 @@ a:hover {
 }
 
 .hero-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 0.8fr;
-  gap: 2rem;
-  align-items: end;
+  display: block;
+}
+
+.availability {
+  margin: 0 0 1.1rem;
+  color: var(--pine);
+  font-weight: 640;
 }
 
 .eyebrow {
@@ -359,56 +362,6 @@ h1 {
 .btn-ghost:hover {
   border-color: var(--saffron);
   color: var(--ink);
-}
-
-.dossier {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.3rem 1.3rem 1.15rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.dossier::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 7px;
-  background: linear-gradient(var(--saffron), var(--terracotta));
-}
-
-.dossier p {
-  margin: 0.35rem 0;
-}
-
-.dossier .label {
-  color: var(--muted);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 640;
-}
-
-.dossier strong {
-  display: block;
-  font-family: var(--serif);
-  font-size: 1.7rem;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin-top: 0.35rem;
-}
-
-.dossier ul {
-  margin: 0.9rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.dossier li {
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--line);
 }
 
 .stats {
