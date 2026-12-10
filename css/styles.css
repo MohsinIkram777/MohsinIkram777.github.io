@@ -588,6 +588,10 @@ h2 {
   gap: 1.1rem;
 }
 
+.skill-grid {
+  align-items: start;
+}
+
 .ai-card,
 .skill-card {
   background: var(--card);
