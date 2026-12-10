@@ -20,7 +20,11 @@
     (function () {
       try {
         var theme = localStorage.getItem("theme");
-        if (theme === "night") document.documentElement.setAttribute("data-theme", "night");
+        if (theme === "night") {
+          document.documentElement.setAttribute("data-theme", "night");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", "#12110f");
+        }
       } catch (error) {}
     })();
   </script>

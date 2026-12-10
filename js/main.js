@@ -18,6 +18,8 @@
       themeButton.setAttribute("aria-pressed", night ? "true" : "false");
       themeButton.setAttribute("aria-label", night ? "Switch to light theme" : "Switch to dark theme");
     }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "night" ? "#12110f" : "#f3eee4");
   }
 
   var stored = null;
