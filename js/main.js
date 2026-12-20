@@ -80,4 +80,33 @@
       applyFilter(button.getAttribute("data-filter"));
     });
   });
+
+  var sectionIds = ["about", "work", "ai", "experience", "skills", "contact"];
+  var navLinks = nav ? nav.querySelectorAll('a[href^="#"]') : [];
+
+  function setActiveSection(id) {
+    navLinks.forEach(function (link) {
+      var on = link.getAttribute("href") === "#" + id;
+      link.classList.toggle("is-active", on);
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function updateActiveSection() {
+    var header = document.querySelector(".site-header");
+    var offset = (header ? header.offsetHeight : 76) + 28;
+    var current = "";
+    sectionIds.forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section && section.getBoundingClientRect().top - offset <= 0) current = id;
+    });
+    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) current = "contact";
+    setActiveSection(current);
+  }
+
+  window.addEventListener("scroll", updateActiveSection, { passive: true });
+  window.addEventListener("resize", updateActiveSection);
+  updateActiveSection();
 })();
