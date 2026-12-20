@@ -57,6 +57,16 @@
     nav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
         setMenu(false);
+        var id = (link.getAttribute("href") || "").replace("#", "");
+        if (sectionIds.indexOf(id) !== -1) {
+          pinnedSection = id;
+          setActiveSection(id);
+          window.clearTimeout(pinTimer);
+          pinTimer = window.setTimeout(function () {
+            pinnedSection = "";
+            updateActiveSection();
+          }, 1400);
+        }
       });
     });
   }
@@ -81,8 +91,10 @@
     });
   });
 
-  var sectionIds = ["about", "work", "ai", "experience", "skills", "contact"];
+  var sectionIds = ["about", "work", "ai", "experience", "skills", "education", "contact"];
   var navLinks = nav ? nav.querySelectorAll('a[href^="#"]') : [];
+  var pinnedSection = "";
+  var pinTimer = 0;
 
   function setActiveSection(id) {
     navLinks.forEach(function (link) {
@@ -95,18 +107,38 @@
 
   function updateActiveSection() {
     var header = document.querySelector(".site-header");
-    var offset = (header ? header.offsetHeight : 76) + 28;
+    var headerHeight = header ? header.offsetHeight : 76;
+    if (pinnedSection) {
+      var pinned = document.getElementById(pinnedSection);
+      if (pinned) {
+        var rect = pinned.getBoundingClientRect();
+        if (rect.bottom > headerHeight && rect.top < window.innerHeight) {
+          setActiveSection(pinnedSection);
+          return;
+        }
+      }
+      pinnedSection = "";
+    }
+    var offset = headerHeight + 28;
     var current = "";
     sectionIds.forEach(function (id) {
       var section = document.getElementById(id);
       if (section && section.getBoundingClientRect().top - offset <= 0) current = id;
     });
-    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    if (atBottom) current = "contact";
+    var contact = document.getElementById("contact");
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (window.scrollY >= maxScroll - 8 && contact && contact.getBoundingClientRect().top < window.innerHeight * 0.7) {
+      current = "contact";
+    }
     setActiveSection(current);
   }
 
   window.addEventListener("scroll", updateActiveSection, { passive: true });
+  window.addEventListener("scrollend", function () {
+    pinnedSection = "";
+    updateActiveSection();
+  });
+  window.addEventListener("hashchange", updateActiveSection);
   window.addEventListener("resize", updateActiveSection);
   updateActiveSection();
 })();

@@ -403,6 +403,7 @@ h1 {
 
 section {
   padding: 3.4rem 0;
+  scroll-margin-top: calc(var(--header) + 12px);
 }
 
 .section-head {
